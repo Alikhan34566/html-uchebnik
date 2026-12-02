@@ -64,7 +64,7 @@
         <h3>Как сделать свою первую страницу</h3>
         <ol>
           <li>Открой <strong>Блокнот</strong> (или удобный бесплатный редактор <strong>VS Code</strong>).</li>
-          <li>Вставь туда код из окошка ниже.</li>
+          <li>Вставь туда код из окошка ниже. Для настоящего файла лучше сразу взять полный каркас из <a href="#urok-3">урока 3</a>: в нём есть строка, без которой русские буквы могут превратиться в кракозябры.</li>
           <li>Нажми «Файл» → «Сохранить как». Имя файла: <code>index.html</code>. В поле «Тип файла» выбери «Все файлы», кодировка — <strong>UTF-8</strong>.</li>
           <li>Найди файл в папке и открой его двойным щелчком. Он откроется в браузере — это и есть твоя страница.</li>
           <li>Поменял код? Сохрани файл и нажми <kbd>F5</kbd> в браузере, чтобы обновить страницу.</li>
@@ -206,7 +206,7 @@
           <li><code>alt</code> — описание словами. Его видно, если картинка не загрузилась, и его читают программы для незрячих.</li>
         </ul>
         <p>Ещё можно задать <code>width</code> — ширину в пикселях. Высота подстроится сама.</p>
-<textarea class="sandbox" aria-label="Код примера: картинки" style="--h: 300px">
+<textarea class="sandbox" aria-label="Код примера: картинки" style="--h: 380px">
 <h3>Мой кот</h3>
 <img src="images/kot.svg" alt="Рыжий кот" width="240">
 
@@ -423,7 +423,7 @@
 </body>
 </html>
 </textarea>
-        <p class="note"><strong>Твоё задание:</strong> поменяй имя, увлечения и текст на свои. Потом скопируй весь код в Блокнот, сохрани как <code>index.html</code> (урок 1) и открой в браузере. Поздравляю — это твой сайт!</p>
+        <p class="note"><strong>Твоё задание:</strong> поменяй имя, увлечения и текст на свои. Потом скопируй весь код в Блокнот, сохрани как <code>index.html</code> (урок 1) и открой в браузере. Чтобы появилась картинка, рядом с файлом создай папку <code>images</code> и положи в неё любую картинку под именем из <code>src</code>. Поздравляю — это твой сайт!</p>
       </section>
 
       <!-- ============ УРОК 14 ============ -->
@@ -445,11 +445,14 @@
           <div class="good"><b>Правильно: открыл последним — закрой первым</b><pre>&lt;p&gt;&lt;strong&gt;&lt;em&gt;Текст&lt;/em&gt;&lt;/strong&gt;&lt;/p&gt;</pre></div>
         </div>
 
-        <h3>Забыл кавычки или косую черту</h3>
+        <h3>Забыл косую черту в закрывающем теге</h3>
         <div class="fix">
-          <div class="bad"><b>Ошибка</b><pre>&lt;a href=https://ya.ru&gt;Яндекс&lt;a&gt;</pre></div>
-          <div class="good"><b>Правильно</b><pre>&lt;a href="https://ya.ru"&gt;Яндекс&lt;/a&gt;</pre></div>
+          <div class="bad"><b>Ошибка: второй тег снова открыл жирный</b><pre>&lt;p&gt;Вот &lt;strong&gt;жирное&lt;strong&gt; и обычное&lt;/p&gt;</pre></div>
+          <div class="good"><b>Правильно</b><pre>&lt;p&gt;Вот &lt;strong&gt;жирное&lt;/strong&gt; и обычное&lt;/p&gt;</pre></div>
         </div>
+
+        <h3>Значение атрибута без кавычек</h3>
+        <p>Иногда браузер прощает <code>href=https://ya.ru</code> без кавычек. Но если в значении есть пробел, например <code>alt=Рыжий кот</code>, всё ломается: браузер решит, что значение — только «Рыжий». Поэтому <strong>всегда пиши значения в кавычках</strong>: <code>alt="Рыжий кот"</code>.</p>
 
         <h3>Неправильный путь к картинке</h3>
         <div class="fix">
@@ -465,14 +468,16 @@
 
         <h3>Найди и исправь ошибки сам</h3>
         <p>В этом коде три ошибки. Исправь их, и справа всё станет правильно.</p>
-<textarea class="sandbox" aria-label="Код с ошибками для исправления" style="--h: 170px">
-<h1>Мой сайт</h2>
+<textarea class="sandbox" aria-label="Код с ошибками для исправления" style="--h: 330px">
+<h1>Мой сайт</h1>
+h2>Мой кот</h2>
+<img src="images/kot.png" alt="Тут должен быть кот" width="200">
 <p>Я люблю <strong>HTML</p>
-<a href=https://ya.ru>Яндекс<a>
+<p>А этот текст не должен быть жирным.</p>
 </textarea>
         <details class="note">
           <summary>Показать ответ</summary>
-          <p>1) <code>&lt;h1&gt;</code> закрыт как <code>&lt;/h2&gt;</code> — нужно <code>&lt;/h1&gt;</code>. 2) Не закрыт <code>&lt;strong&gt;</code> — нужно <code>&lt;/strong&gt;</code> перед <code>&lt;/p&gt;</code>. 3) У ссылки нет кавычек и закрывающий тег без <code>/</code> — нужно <code>&lt;a href="https://ya.ru"&gt;Яндекс&lt;/a&gt;</code>.</p>
+          <p>1) У заголовка потерялась скобка: нужно <code>&lt;h2&gt;</code>, а не <code>h2&gt;</code>. Поэтому браузер показал «h2&gt;» как обычный текст. 2) Файл называется <code>kot.svg</code>, а не <code>kot.png</code>, поэтому вместо картинки виден текст из <code>alt</code>. 3) Не закрыт <code>&lt;strong&gt;</code>: нужно <code>&lt;/strong&gt;</code> перед <code>&lt;/p&gt;</code>. Иначе жирным становится и следующий абзац.</p>
         </details>
       </section>
 
@@ -497,7 +502,7 @@
             <tr><td><code>&lt;strong&gt;</code></td><td>Важное, жирным</td><td><code>&lt;strong&gt;важно&lt;/strong&gt;</code></td></tr>
             <tr><td><code>&lt;em&gt;</code></td><td>Ударение, курсивом</td><td><code>&lt;em&gt;очень&lt;/em&gt;</code></td></tr>
             <tr><td><code>&lt;a&gt;</code></td><td>Ссылка</td><td><code>&lt;a href="https://ya.ru"&gt;Яндекс&lt;/a&gt;</code></td></tr>
-            <tr><td><code>&lt;img&gt;</code></td><td>Картинка</td><td><code>&lt;img src="kot.svg" alt="Кот"&gt;</code></td></tr>
+            <tr><td><code>&lt;img&gt;</code></td><td>Картинка</td><td><code>&lt;img src="images/kot.svg" alt="Кот"&gt;</code></td></tr>
             <tr><td><code>&lt;ul&gt;</code>, <code>&lt;ol&gt;</code></td><td>Список с точками / с номерами</td><td><code>&lt;ul&gt;&lt;li&gt;…&lt;/li&gt;&lt;/ul&gt;</code></td></tr>
             <tr><td><code>&lt;li&gt;</code></td><td>Пункт списка</td><td><code>&lt;li&gt;Футбол&lt;/li&gt;</code></td></tr>
             <tr><td><code>&lt;table&gt;</code></td><td>Таблица</td><td><code>&lt;table&gt;…&lt;/table&gt;</code></td></tr>

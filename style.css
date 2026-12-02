@@ -227,7 +227,9 @@ footer { border-top: 2px solid var(--ink); padding: 16px 20px; color: var(--ink-
   .toc ol { columns: 1; }
   .sandbox { grid-template-columns: 1fr; }
   .pane + .pane { border-left: 0; border-top: 1px solid var(--ink); }
-  .sandbox iframe { min-height: 180px; }
+  /* друг под другом: код и превью держат свою высоту, а не сжимаются до минимума */
+  .sandbox textarea { flex: none; height: min(var(--h, 240px), 70vh); }
+  .sandbox iframe { flex: none; min-height: min(var(--h, 240px), 70vh); }
   .fix { grid-template-columns: 1fr; }
   .cheat { font-size: 0.85rem; }
   .cheat th, .cheat td { padding: 5px 6px; }
