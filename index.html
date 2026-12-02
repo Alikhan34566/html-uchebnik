@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Учебник HTML для новичков</title>
+  <meta name="description" content="Основные теги HTML простыми словами. Под каждым примером можно поменять код и сразу увидеть результат.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#urok-1">Перейти к урокам</a>
+
+<div class="sheet">
+
+  <!-- Шапка сделана как штамп на чертеже -->
+  <header class="stamp">
+    <div>
+      <h1>Учебник HTML для новичков</h1>
+      <p>Основные теги простыми словами. Под каждым примером есть окошко с кодом: меняй его и сразу смотри, что получится.</p>
+    </div>
+    <dl>
+      <dt>Ученик</dt><dd>Алихан и все, кто начинает</dd>
+      <dt>Учитель</dt><dd>Claude</dd>
+    </dl>
+    <dl>
+      <dt>Уроков</dt><dd>15</dd>
+      <dt>Нужно</dt><dd>Блокнот и браузер</dd>
+    </dl>
+  </header>
+
+  <div class="layout">
+
+    <aside class="toc">
+      <nav aria-label="Уроки">
+        <p class="toc-title">Перечень уроков</p>
+        <ol>
+          <li><a href="#urok-1"><span>1</span>Что такое HTML</a></li>
+          <li><a href="#urok-2"><span>2</span>Как устроен тег</a></li>
+          <li><a href="#urok-3"><span>3</span>Каркас страницы</a></li>
+          <li><a href="#urok-4"><span>4</span>Заголовки</a></li>
+          <li><a href="#urok-5"><span>5</span>Текст</a></li>
+          <li><a href="#urok-6"><span>6</span>Ссылки</a></li>
+          <li><a href="#urok-7"><span>7</span>Картинки</a></li>
+          <li><a href="#urok-8"><span>8</span>Списки</a></li>
+          <li><a href="#urok-9"><span>9</span>Таблицы</a></li>
+          <li><a href="#urok-10"><span>10</span>Формы</a></li>
+          <li><a href="#urok-11"><span>11</span>Блоки и разметка</a></li>
+          <li><a href="#urok-12"><span>12</span>Комментарии</a></li>
+          <li><a href="#urok-13"><span>13</span>Собираем свою страницу</a></li>
+          <li><a href="#urok-14"><span>14</span>Частые ошибки</a></li>
+          <li><a href="#urok-15"><span>15</span>Шпаргалка</a></li>
+        </ol>
+      </nav>
+    </aside>
+
+    <main>
+
+      <!-- ============ УРОК 1 ============ -->
+      <section class="lesson" id="urok-1">
+        <h2><span class="n">1.</span> Что такое HTML и как создать файл</h2>
+        <p><strong>HTML</strong> — это язык, на котором пишут страницы сайтов. Ты пишешь текст и помечаешь его специальными метками, они называются <strong>тегами</strong>. Тег говорит браузеру, что это за кусок: заголовок, абзац, ссылка или картинка.</p>
+        <p>HTML — не язык программирования. В нём нет вычислений и условий, он только описывает, <em>что</em> лежит на странице. Поэтому он самый лёгкий для старта.</p>
+
+        <h3>Как сделать свою первую страницу</h3>
+        <ol>
+          <li>Открой <strong>Блокнот</strong> (или удобный бесплатный редактор <strong>VS Code</strong>).</li>
+          <li>Вставь туда код из окошка ниже.</li>
+          <li>Нажми «Файл» → «Сохранить как». Имя файла: <code>index.html</code>. В поле «Тип файла» выбери «Все файлы», кодировка — <strong>UTF-8</strong>.</li>
+          <li>Найди файл в папке и открой его двойным щелчком. Он откроется в браузере — это и есть твоя страница.</li>
+          <li>Поменял код? Сохрани файл и нажми <kbd>F5</kbd> в браузере, чтобы обновить страницу.</li>
+        </ol>
+        <p>А здесь можно пробовать прямо на сайте. Поменяй текст слева — справа сразу изменится результат.</p>
+<textarea class="sandbox" aria-label="Код примера: первая страница" style="--h: 140px">
+<h1>Привет!</h1>
+<p>Это моя первая страница.</p>
+</textarea>
+        <p class="note"><strong>Попробуй:</strong> напиши своё имя вместо «Привет!». Сломал? Нажми «Вернуть как было».</p>
+      </section>
+
+      <!-- ============ УРОК 2 ============ -->
+      <section class="lesson" id="urok-2">
+        <h2><span class="n">2.</span> Как устроен тег</h2>
+        <p>Почти все теги ходят <strong>парой</strong>: открывающий тег ставится в начале, закрывающий — в конце. Закрывающий отличается косой чертой <code>/</code>. Всё, что между ними, — <strong>содержимое</strong>.</p>
+
+        <div class="anatomy" role="img" aria-label="Схема: открывающий тег a, затем содержимое, затем закрывающий тег a">
+          <div class="part"><code>&lt;a href="https://ya.ru"&gt;</code><span>открывающий тег</span></div>
+          <div class="part"><code>Яндекс</code><span>содержимое</span></div>
+          <div class="part low"><code>&lt;/a&gt;</code><span>закрывающий тег</span></div>
+        </div>
+
+        <p>Внутри открывающего тега могут быть <strong>атрибуты</strong> — дополнительные настройки. Атрибут пишется так: имя, знак <code>=</code> и значение в кавычках.</p>
+
+        <div class="anatomy" role="img" aria-label="Схема: имя тега a, атрибут href, значение в кавычках">
+          <div class="part plain"><code>&lt;</code><span></span></div>
+          <div class="part"><code>a</code><span>имя тега</span></div>
+          <div class="part plain"><code> </code><span></span></div>
+          <div class="part low"><code>href</code><span>атрибут</span></div>
+          <div class="part plain"><code>=</code><span></span></div>
+          <div class="part"><code>"https://ya.ru"</code><span>значение</span></div>
+          <div class="part plain"><code>&gt;</code><span></span></div>
+        </div>
+
+        <p>Есть и <strong>одиночные</strong> теги — у них нет содержимого и закрывающего тега. Например, <code>&lt;br&gt;</code> (перенос строки) и <code>&lt;img&gt;</code> (картинка).</p>
+        <p>Теги можно класть друг в друга, как матрёшки. Главное правило: <strong>что открыл последним — закрой первым</strong>.</p>
+<textarea class="sandbox" aria-label="Код примера: вложенные теги" style="--h: 150px">
+<p>Обычный текст и <strong>жирный</strong>.</p>
+<p>Строка первая<br>строка вторая</p>
+</textarea>
+      </section>
+
+      <!-- ============ УРОК 3 ============ -->
+      <section class="lesson" id="urok-3">
+        <h2><span class="n">3.</span> Каркас страницы</h2>
+        <p>У каждой настоящей страницы одинаковый «скелет». Его пишут один раз в начале файла, а дальше работают только внутри <code>&lt;body&gt;</code>.</p>
+<textarea class="sandbox" aria-label="Код примера: каркас страницы" style="--h: 300px">
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Моя первая страница</title>
+</head>
+<body>
+  <h1>Привет, мир!</h1>
+  <p>Всё, что видно на странице, лежит внутри body.</p>
+</body>
+</html>
+</textarea>
+        <h3>Что значит каждая строка</h3>
+        <ul>
+          <li><code>&lt;!DOCTYPE html&gt;</code> — говорит браузеру: «это современный HTML». Всегда первая строка.</li>
+          <li><code>&lt;html lang="ru"&gt;</code> — обёртка всей страницы. <code>lang="ru"</code> значит, что страница на русском.</li>
+          <li><code>&lt;head&gt;</code> — «голова»: служебная информация, на самой странице её не видно.</li>
+          <li><code>&lt;meta charset="UTF-8"&gt;</code> — кодировка. Без неё русские буквы могут превратиться в кракозябры.</li>
+          <li><code>&lt;title&gt;</code> — название страницы. Его видно на вкладке браузера.</li>
+          <li><code>&lt;body&gt;</code> — «тело»: всё, что человек видит на странице.</li>
+        </ul>
+        <p class="note"><strong>Отступы</strong> (пробелы в начале строк) браузеру не нужны, они для людей: так видно, какой тег внутри какого.</p>
+      </section>
+
+      <!-- ============ УРОК 4 ============ -->
+      <section class="lesson" id="urok-4">
+        <h2><span class="n">4.</span> Заголовки: от h1 до h6</h2>
+        <p>Заголовков шесть уровней. <code>&lt;h1&gt;</code> — самый главный, обычно он один на странице. <code>&lt;h2&gt;</code> — разделы, <code>&lt;h3&gt;</code> — подразделы внутри них, и так далее.</p>
+<textarea class="sandbox" aria-label="Код примера: заголовки" style="--h: 220px">
+<h1>Заголовок 1 — главный</h1>
+<h2>Заголовок 2 — раздел</h2>
+<h3>Заголовок 3 — подраздел</h3>
+<h4>Заголовок 4</h4>
+<h5>Заголовок 5</h5>
+<h6>Заголовок 6 — самый мелкий</h6>
+</textarea>
+        <p class="note"><strong>Важно:</strong> выбирай заголовок по смыслу, а не по размеру. Размер потом поменяешь через CSS, а смысл нужен поисковикам и программам для незрячих людей.</p>
+      </section>
+
+      <!-- ============ УРОК 5 ============ -->
+      <section class="lesson" id="urok-5">
+        <h2><span class="n">5.</span> Текст: абзацы, перенос, выделение</h2>
+        <ul>
+          <li><code>&lt;p&gt;</code> — абзац. Между абзацами браузер сам делает отступ.</li>
+          <li><code>&lt;br&gt;</code> — перенос на новую строку внутри абзаца (одиночный тег).</li>
+          <li><code>&lt;strong&gt;</code> — важное, выделяется <strong>жирным</strong>.</li>
+          <li><code>&lt;em&gt;</code> — смысловое ударение, выделяется <em>курсивом</em>.</li>
+        </ul>
+<textarea class="sandbox" aria-label="Код примера: текст" style="--h: 220px">
+<p>Это первый абзац. Здесь есть <strong>важное слово</strong>
+и слово с <em>ударением</em>.</p>
+
+<p>Это второй абзац.
+Этот перенос в коде браузер     не заметит.</p>
+
+<p>Стихи пишут так:<br>
+У лукоморья дуб зелёный,<br>
+Златая цепь на дубе том.</p>
+</textarea>
+        <p class="note"><strong>Заметь:</strong> браузер склеивает все пробелы и переносы строк в коде в один пробел. Чтобы начать новую строку, нужен <code>&lt;br&gt;</code> или новый <code>&lt;p&gt;</code>.</p>
+      </section>
+
+      <!-- ============ УРОК 6 ============ -->
+      <section class="lesson" id="urok-6">
+        <h2><span class="n">6.</span> Ссылки</h2>
+        <p>Ссылка делается тегом <code>&lt;a&gt;</code>. Куда она ведёт, пишется в атрибуте <code>href</code>, а текст между тегами — это то, на что нажимают.</p>
+        <ul>
+          <li>Ссылка на другой сайт: <code>href="https://ru.wikipedia.org"</code> — адрес целиком, с <code>https://</code>.</li>
+          <li>Ссылка на свой файл рядом: <code>href="about.html"</code>.</li>
+          <li><code>target="_blank"</code> — открыть ссылку в новой вкладке.</li>
+          <li>Ссылка на место на той же странице: дай элементу <code>id="kontakty"</code>, а в ссылке напиши <code>href="#kontakty"</code>. Так работает перечень уроков слева.</li>
+        </ul>
+<textarea class="sandbox" aria-label="Код примера: ссылки" style="--h: 190px">
+<p>Почитай про HTML в
+<a href="https://ru.wikipedia.org/wiki/HTML">Википедии</a>.</p>
+
+<p><a href="https://developer.mozilla.org/ru/" target="_blank">Справочник MDN</a>
+откроется в новой вкладке.</p>
+
+<p>Напиши мне: <a href="mailto:test@example.com">test@example.com</a></p>
+</textarea>
+        <p class="note"><strong>На этом сайте</strong> все ссылки из примеров открываются в новой вкладке, чтобы не потерять урок.</p>
+      </section>
+
+      <!-- ============ УРОК 7 ============ -->
+      <section class="lesson" id="urok-7">
+        <h2><span class="n">7.</span> Картинки</h2>
+        <p>Картинка вставляется одиночным тегом <code>&lt;img&gt;</code>. У него два главных атрибута:</p>
+        <ul>
+          <li><code>src</code> — путь к файлу картинки. <code>images/kot.svg</code> значит «в папке images файл kot.svg».</li>
+          <li><code>alt</code> — описание словами. Его видно, если картинка не загрузилась, и его читают программы для незрячих.</li>
+        </ul>
+        <p>Ещё можно задать <code>width</code> — ширину в пикселях. Высота подстроится сама.</p>
+<textarea class="sandbox" aria-label="Код примера: картинки" style="--h: 300px">
+<h3>Мой кот</h3>
+<img src="images/kot.svg" alt="Рыжий кот" width="240">
+
+<h3>А этой картинки нет</h3>
+<img src="images/sobaka.png" alt="Здесь должна быть собака">
+</textarea>
+        <p class="note"><strong>Попробуй:</strong> поменяй <code>width="240"</code> на <code>120</code>. А во второй картинке файла нет, поэтому браузер показал текст из <code>alt</code>.</p>
+      </section>
+
+      <!-- ============ УРОК 8 ============ -->
+      <section class="lesson" id="urok-8">
+        <h2><span class="n">8.</span> Списки</h2>
+        <ul>
+          <li><code>&lt;ul&gt;</code> — список с точками, когда порядок не важен.</li>
+          <li><code>&lt;ol&gt;</code> — нумерованный список, когда порядок важен (шаги рецепта).</li>
+          <li><code>&lt;li&gt;</code> — один пункт. Пункты лежат только внутри <code>ul</code> или <code>ol</code>.</li>
+        </ul>
+<textarea class="sandbox" aria-label="Код примера: списки" style="--h: 320px">
+<h3>Что я люблю</h3>
+<ul>
+  <li>Информатику</li>
+  <li>Футбол</li>
+  <li>Игры
+    <ul>
+      <li>Шахматы</li>
+      <li>Minecraft</li>
+    </ul>
+  </li>
+</ul>
+
+<h3>Как сделать чай</h3>
+<ol>
+  <li>Вскипятить воду</li>
+  <li>Положить пакетик в кружку</li>
+  <li>Залить кипятком</li>
+</ol>
+</textarea>
+        <p>Список можно вложить в пункт другого списка, как «Игры» выше.</p>
+      </section>
+
+      <!-- ============ УРОК 9 ============ -->
+      <section class="lesson" id="urok-9">
+        <h2><span class="n">9.</span> Таблицы</h2>
+        <p>Таблица собирается из строк, а строки из ячеек:</p>
+        <ul>
+          <li><code>&lt;table&gt;</code> — вся таблица.</li>
+          <li><code>&lt;tr&gt;</code> — строка (table row).</li>
+          <li><code>&lt;th&gt;</code> — ячейка-заголовок, текст в ней жирный.</li>
+          <li><code>&lt;td&gt;</code> — обычная ячейка (table data).</li>
+        </ul>
+<textarea class="sandbox" aria-label="Код примера: таблица" style="--h: 330px">
+<table border="1">
+  <tr>
+    <th>День</th>
+    <th>Урок 1</th>
+    <th>Урок 2</th>
+  </tr>
+  <tr>
+    <td>Понедельник</td>
+    <td>Математика</td>
+    <td>Информатика</td>
+  </tr>
+  <tr>
+    <td>Вторник</td>
+    <td>Русский язык</td>
+    <td>Физкультура</td>
+  </tr>
+</table>
+</textarea>
+        <p class="note"><strong>Про border="1":</strong> это быстрый способ нарисовать рамки. Когда выучишь CSS, рамки будешь делать через него.</p>
+      </section>
+
+      <!-- ============ УРОК 10 ============ -->
+      <section class="lesson" id="urok-10">
+        <h2><span class="n">10.</span> Формы: поля и кнопки</h2>
+        <p>Формы нужны, чтобы человек что-то ввёл: имя, пароль, сообщение.</p>
+        <ul>
+          <li><code>&lt;form&gt;</code> — обёртка для всех полей.</li>
+          <li><code>&lt;label&gt;</code> — подпись к полю. Атрибут <code>for</code> связывает её с полем по <code>id</code>: нажмёшь на подпись — курсор встанет в поле.</li>
+          <li><code>&lt;input&gt;</code> — поле ввода (одиночный тег). Вид поля задаёт <code>type</code>: <code>text</code>, <code>email</code>, <code>password</code>, <code>checkbox</code> и другие.</li>
+          <li><code>&lt;textarea&gt;</code> — большое поле для длинного текста.</li>
+          <li><code>&lt;button&gt;</code> — кнопка.</li>
+        </ul>
+<textarea class="sandbox" aria-label="Код примера: форма" style="--h: 400px">
+<form>
+  <p>
+    <label for="name">Имя:</label><br>
+    <input type="text" id="name" placeholder="Алихан">
+  </p>
+  <p>
+    <label for="mail">Почта:</label><br>
+    <input type="email" id="mail">
+  </p>
+  <p>
+    <label for="pass">Пароль:</label><br>
+    <input type="password" id="pass">
+  </p>
+  <p>
+    <input type="checkbox" id="news">
+    <label for="news">Хочу получать новости</label>
+  </p>
+  <button type="submit">Отправить</button>
+</form>
+</textarea>
+        <p class="note"><strong>Заметь:</strong> в поле пароля вместо букв точки. На этом сайте кнопка «Отправить» ничего не отправляет. Чтобы данные куда-то уходили, нужен сервер, это уже следующий шаг.</p>
+      </section>
+
+      <!-- ============ УРОК 11 ============ -->
+      <section class="lesson" id="urok-11">
+        <h2><span class="n">11.</span> Блоки и разметка страницы</h2>
+        <p><code>&lt;div&gt;</code> — просто коробка, чтобы сгруппировать несколько тегов. Начинается с новой строки. <code>&lt;span&gt;</code> — коробка для куска текста внутри строки. Сами по себе они ничего не меняют на вид, их оформляют через CSS.</p>
+        <p>Для больших частей страницы есть теги «со смыслом»:</p>
+        <ul>
+          <li><code>&lt;header&gt;</code> — шапка: логотип, название.</li>
+          <li><code>&lt;nav&gt;</code> — меню с главными ссылками.</li>
+          <li><code>&lt;main&gt;</code> — основное содержимое, одно на странице.</li>
+          <li><code>&lt;section&gt;</code> — раздел со своим заголовком.</li>
+          <li><code>&lt;footer&gt;</code> — подвал: контакты, год.</li>
+        </ul>
+<textarea class="sandbox" aria-label="Код примера: разметка страницы" style="--h: 400px">
+<header>
+  <h1>Сайт Алихана</h1>
+  <nav>
+    <a href="https://ya.ru">Главная</a> |
+    <a href="https://ya.ru">Обо мне</a>
+  </nav>
+</header>
+
+<main>
+  <section>
+    <h2>Новости</h2>
+    <p>Сегодня я выучил <span>теги</span>.</p>
+  </section>
+  <div>
+    <p>Этот div собрал два абзаца вместе.</p>
+    <p>Второй абзац в той же коробке.</p>
+  </div>
+</main>
+
+<footer>
+  <p>2026, Алихан</p>
+</footer>
+</textarea>
+        <p class="note"><strong>Почему на вид всё как обычно?</strong> Эти теги описывают смысл, а не внешний вид. Браузер, поисковик и программа для незрячих понимают, где меню, а где подвал. Красоту добавит CSS.</p>
+      </section>
+
+      <!-- ============ УРОК 12 ============ -->
+      <section class="lesson" id="urok-12">
+        <h2><span class="n">12.</span> Комментарии</h2>
+        <p>Комментарий — заметка в коде для себя. Браузер её не показывает. Пишется между <code>&lt;!--</code> и <code>--&gt;</code>.</p>
+<textarea class="sandbox" aria-label="Код примера: комментарии" style="--h: 170px">
+<!-- Это комментарий, его не видно -->
+<p>А этот абзац видно.</p>
+
+<!--
+<p>Этот абзац «выключен» комментарием.</p>
+-->
+</textarea>
+        <p>Комментарием удобно временно «выключить» кусок кода, не удаляя его.</p>
+      </section>
+
+      <!-- ============ УРОК 13 ============ -->
+      <section class="lesson" id="urok-13">
+        <h2><span class="n">13.</span> Собираем свою страницу по шагам</h2>
+        <p>Теперь соберём всё вместе — страницу «Обо мне».</p>
+        <ol>
+          <li>Начни с каркаса из урока 3.</li>
+          <li>В <code>&lt;body&gt;</code> положи <code>&lt;header&gt;</code> с главным заголовком <code>&lt;h1&gt;</code>.</li>
+          <li>В <code>&lt;main&gt;</code> добавь картинку, абзац о себе и список увлечений.</li>
+          <li>Добавь таблицу или ссылки — что хочется.</li>
+          <li>Закончи <code>&lt;footer&gt;</code> с годом и именем.</li>
+        </ol>
+<textarea class="sandbox" aria-label="Код примера: страница обо мне" style="--h: 640px">
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Обо мне</title>
+</head>
+<body>
+
+  <header>
+    <h1>Привет, я Алихан!</h1>
+    <p>Это мой первый сайт.</p>
+  </header>
+
+  <main>
+    <section>
+      <h2>Обо мне</h2>
+      <img src="images/kot.svg" alt="Мой кот" width="200">
+      <p>Я учусь делать сайты. Сейчас изучаю <strong>HTML</strong>,
+      а потом возьмусь за <em>CSS</em>.</p>
+    </section>
+
+    <section>
+      <h2>Мои увлечения</h2>
+      <ul>
+        <li>Информатика</li>
+        <li>Футбол</li>
+        <li>Шахматы</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Полезные ссылки</h2>
+      <p><a href="https://developer.mozilla.org/ru/">Справочник MDN</a></p>
+    </section>
+  </main>
+
+  <footer>
+    <p>2026, Алихан</p>
+  </footer>
+
+</body>
+</html>
+</textarea>
+        <p class="note"><strong>Твоё задание:</strong> поменяй имя, увлечения и текст на свои. Потом скопируй весь код в Блокнот, сохрани как <code>index.html</code> (урок 1) и открой в браузере. Поздравляю — это твой сайт!</p>
+      </section>
+
+      <!-- ============ УРОК 14 ============ -->
+      <section class="lesson" id="urok-14">
+        <h2><span class="n">14.</span> Частые ошибки новичков</h2>
+        <p>Эти ошибки делают все. Браузер обычно не ругается, а просто показывает страницу не так, как ты ждал.</p>
+
+        <h3>Забыл закрыть тег</h3>
+        <div class="fix">
+          <div class="bad"><b>Ошибка</b><pre>&lt;p&gt;Важное &lt;strong&gt;слово
+&lt;p&gt;Дальше всё жирное</pre></div>
+          <div class="good"><b>Правильно</b><pre>&lt;p&gt;Важное &lt;strong&gt;слово&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;Дальше обычный текст&lt;/p&gt;</pre></div>
+        </div>
+
+        <h3>Перепутал порядок закрытия</h3>
+        <div class="fix">
+          <div class="bad"><b>Ошибка</b><pre>&lt;p&gt;&lt;strong&gt;&lt;em&gt;Текст&lt;/strong&gt;&lt;/em&gt;&lt;/p&gt;</pre></div>
+          <div class="good"><b>Правильно: открыл последним — закрой первым</b><pre>&lt;p&gt;&lt;strong&gt;&lt;em&gt;Текст&lt;/em&gt;&lt;/strong&gt;&lt;/p&gt;</pre></div>
+        </div>
+
+        <h3>Забыл кавычки или косую черту</h3>
+        <div class="fix">
+          <div class="bad"><b>Ошибка</b><pre>&lt;a href=https://ya.ru&gt;Яндекс&lt;a&gt;</pre></div>
+          <div class="good"><b>Правильно</b><pre>&lt;a href="https://ya.ru"&gt;Яндекс&lt;/a&gt;</pre></div>
+        </div>
+
+        <h3>Неправильный путь к картинке</h3>
+        <div class="fix">
+          <div class="bad"><b>Ошибка</b><pre>&lt;img src="C:\Users\Алихан\Desktop\kot.svg"&gt;</pre></div>
+          <div class="good"><b>Правильно: картинка в папке рядом с файлом</b><pre>&lt;img src="images/kot.svg" alt="Кот"&gt;</pre></div>
+        </div>
+
+        <h3>Русские буквы превратились в кракозябры</h3>
+        <p>Значит, нет строки <code>&lt;meta charset="UTF-8"&gt;</code> в <code>&lt;head&gt;</code> или файл сохранён не в UTF-8. Проверь оба.</p>
+
+        <h3>Файл открывается как текст</h3>
+        <p>Файл сохранился как <code>index.html.txt</code>. При сохранении в Блокноте выбери «Тип файла: Все файлы».</p>
+
+        <h3>Найди и исправь ошибки сам</h3>
+        <p>В этом коде три ошибки. Исправь их, и справа всё станет правильно.</p>
+<textarea class="sandbox" aria-label="Код с ошибками для исправления" style="--h: 170px">
+<h1>Мой сайт</h2>
+<p>Я люблю <strong>HTML</p>
+<a href=https://ya.ru>Яндекс<a>
+</textarea>
+        <details class="note">
+          <summary>Показать ответ</summary>
+          <p>1) <code>&lt;h1&gt;</code> закрыт как <code>&lt;/h2&gt;</code> — нужно <code>&lt;/h1&gt;</code>. 2) Не закрыт <code>&lt;strong&gt;</code> — нужно <code>&lt;/strong&gt;</code> перед <code>&lt;/p&gt;</code>. 3) У ссылки нет кавычек и закрывающий тег без <code>/</code> — нужно <code>&lt;a href="https://ya.ru"&gt;Яндекс&lt;/a&gt;</code>.</p>
+        </details>
+      </section>
+
+      <!-- ============ УРОК 15 ============ -->
+      <section class="lesson" id="urok-15">
+        <h2><span class="n">15.</span> Шпаргалка: все теги из уроков</h2>
+        <table class="cheat">
+          <caption>Держи под рукой, пока пишешь первую страницу</caption>
+          <thead>
+            <tr><th scope="col">Тег</th><th scope="col">Что делает</th><th scope="col">Пример</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>&lt;!DOCTYPE html&gt;</code></td><td>Первая строка: «это HTML»</td><td><code>&lt;!DOCTYPE html&gt;</code></td></tr>
+            <tr><td><code>&lt;html&gt;</code></td><td>Обёртка всей страницы</td><td><code>&lt;html lang="ru"&gt;…&lt;/html&gt;</code></td></tr>
+            <tr><td><code>&lt;head&gt;</code></td><td>Служебная часть, не видна</td><td><code>&lt;head&gt;…&lt;/head&gt;</code></td></tr>
+            <tr><td><code>&lt;meta&gt;</code></td><td>Настройки, например кодировка</td><td><code>&lt;meta charset="UTF-8"&gt;</code></td></tr>
+            <tr><td><code>&lt;title&gt;</code></td><td>Название на вкладке</td><td><code>&lt;title&gt;Обо мне&lt;/title&gt;</code></td></tr>
+            <tr><td><code>&lt;body&gt;</code></td><td>Всё видимое содержимое</td><td><code>&lt;body&gt;…&lt;/body&gt;</code></td></tr>
+            <tr><td><code>&lt;h1&gt;</code>–<code>&lt;h6&gt;</code></td><td>Заголовки шести уровней</td><td><code>&lt;h1&gt;Привет&lt;/h1&gt;</code></td></tr>
+            <tr><td><code>&lt;p&gt;</code></td><td>Абзац</td><td><code>&lt;p&gt;Текст&lt;/p&gt;</code></td></tr>
+            <tr><td><code>&lt;br&gt;</code></td><td>Перенос строки</td><td><code>строка&lt;br&gt;строка</code></td></tr>
+            <tr><td><code>&lt;strong&gt;</code></td><td>Важное, жирным</td><td><code>&lt;strong&gt;важно&lt;/strong&gt;</code></td></tr>
+            <tr><td><code>&lt;em&gt;</code></td><td>Ударение, курсивом</td><td><code>&lt;em&gt;очень&lt;/em&gt;</code></td></tr>
+            <tr><td><code>&lt;a&gt;</code></td><td>Ссылка</td><td><code>&lt;a href="https://ya.ru"&gt;Яндекс&lt;/a&gt;</code></td></tr>
+            <tr><td><code>&lt;img&gt;</code></td><td>Картинка</td><td><code>&lt;img src="kot.svg" alt="Кот"&gt;</code></td></tr>
+            <tr><td><code>&lt;ul&gt;</code>, <code>&lt;ol&gt;</code></td><td>Список с точками / с номерами</td><td><code>&lt;ul&gt;&lt;li&gt;…&lt;/li&gt;&lt;/ul&gt;</code></td></tr>
+            <tr><td><code>&lt;li&gt;</code></td><td>Пункт списка</td><td><code>&lt;li&gt;Футбол&lt;/li&gt;</code></td></tr>
+            <tr><td><code>&lt;table&gt;</code></td><td>Таблица</td><td><code>&lt;table&gt;…&lt;/table&gt;</code></td></tr>
+            <tr><td><code>&lt;tr&gt;</code></td><td>Строка таблицы</td><td><code>&lt;tr&gt;…&lt;/tr&gt;</code></td></tr>
+            <tr><td><code>&lt;th&gt;</code>, <code>&lt;td&gt;</code></td><td>Ячейка-заголовок / обычная ячейка</td><td><code>&lt;td&gt;Понедельник&lt;/td&gt;</code></td></tr>
+            <tr><td><code>&lt;form&gt;</code></td><td>Форма</td><td><code>&lt;form&gt;…&lt;/form&gt;</code></td></tr>
+            <tr><td><code>&lt;label&gt;</code></td><td>Подпись к полю</td><td><code>&lt;label for="name"&gt;Имя&lt;/label&gt;</code></td></tr>
+            <tr><td><code>&lt;input&gt;</code></td><td>Поле ввода</td><td><code>&lt;input type="text" id="name"&gt;</code></td></tr>
+            <tr><td><code>&lt;button&gt;</code></td><td>Кнопка</td><td><code>&lt;button&gt;Отправить&lt;/button&gt;</code></td></tr>
+            <tr><td><code>&lt;div&gt;</code>, <code>&lt;span&gt;</code></td><td>Коробка-блок / коробка в строке</td><td><code>&lt;div&gt;…&lt;/div&gt;</code></td></tr>
+            <tr><td><code>&lt;header&gt;</code>, <code>&lt;footer&gt;</code></td><td>Шапка / подвал</td><td><code>&lt;footer&gt;2026&lt;/footer&gt;</code></td></tr>
+            <tr><td><code>&lt;nav&gt;</code></td><td>Меню</td><td><code>&lt;nav&gt;&lt;a …&gt;…&lt;/a&gt;&lt;/nav&gt;</code></td></tr>
+            <tr><td><code>&lt;main&gt;</code>, <code>&lt;section&gt;</code></td><td>Главная часть / раздел</td><td><code>&lt;section&gt;&lt;h2&gt;…&lt;/h2&gt;&lt;/section&gt;</code></td></tr>
+            <tr><td><code>&lt;!-- --&gt;</code></td><td>Комментарий, не виден</td><td><code>&lt;!-- заметка --&gt;</code></td></tr>
+          </tbody>
+        </table>
+        <p class="note"><strong>Что дальше?</strong> Ты знаешь основу HTML. Следующий шаг — <strong>CSS</strong>: цвета, шрифты, отступы и красивое расположение блоков.</p>
+      </section>
+
+    </main>
+  </div>
+
+  <footer>Учебник HTML для новичков · сделан на чистом HTML, CSS и чуть-чуть JavaScript</footer>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

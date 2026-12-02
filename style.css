@@ -1,0 +1,236 @@
+/* Мир «чертёжный лист»: белая бумага, графитовая тушь, синий карандаш для пояснений, красный для ошибок. */
+:root {
+  --paper: oklch(98.6% 0.003 240);
+  --plate: oklch(95.6% 0.006 240);
+  --ink: oklch(23% 0.015 255);
+  --ink-soft: oklch(42% 0.015 255);
+  --hair: oklch(82% 0.01 255);
+  --blue: oklch(47% 0.15 258);
+  --blue-wash: oklch(94% 0.03 258);
+  --red: oklch(50% 0.17 28);
+  --red-wash: oklch(95% 0.03 28);
+  --sans: system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --mono: ui-monospace, "Cascadia Mono", Consolas, "Courier New", monospace;
+  color-scheme: light;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; scroll-padding-top: 1rem; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 17px/1.65 var(--sans);
+  -webkit-text-size-adjust: 100%;
+}
+
+::selection { background: var(--blue); color: var(--paper); }
+
+:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; border-radius: 2px; }
+
+a { color: var(--blue); text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 2px; }
+
+code, kbd, textarea { font-family: var(--mono); font-size: 0.9em; }
+:not(pre) > code {
+  background: var(--plate);
+  border: 1px solid var(--hair);
+  padding: 0.05em 0.35em;
+  border-radius: 3px;
+  white-space: nowrap;
+}
+
+.skip {
+  position: absolute; left: 1rem; top: -4rem;
+  background: var(--ink); color: var(--paper); padding: 0.5rem 1rem;
+}
+.skip:focus { top: 1rem; }
+
+/* Лист: рамка как на чертеже, слева поле шире — «для подшивки» */
+.sheet {
+  max-width: 1240px;
+  margin: 24px auto;
+  border: 2px solid var(--ink);
+  outline: 1px solid var(--ink);
+  outline-offset: 6px;
+  margin-left: max(56px, calc((100% - 1240px) / 2));
+  margin-right: max(24px, calc((100% - 1240px) / 2));
+  background: var(--paper);
+}
+
+/* Основная надпись (штамп) — шапка сайта */
+.stamp {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  border-bottom: 2px solid var(--ink);
+}
+.stamp > * { padding: 14px 20px; border-left: 1px solid var(--ink); }
+.stamp > :first-child { border-left: 0; }
+.stamp h1 {
+  margin: 0;
+  font-size: clamp(1.9rem, 4vw, 3rem);
+  line-height: 1.05;
+  font-style: italic;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+.stamp p { margin: 6px 0 0; color: var(--ink-soft); max-width: 46ch; }
+.stamp dl { margin: 0; display: grid; align-content: center; gap: 2px; font-size: 0.85rem; }
+.stamp dt { font-style: italic; color: var(--ink-soft); }
+.stamp dd { margin: 0 0 6px; font-weight: 600; }
+
+.layout { display: grid; grid-template-columns: 260px minmax(0, 1fr); }
+
+/* Перечень уроков — как спецификация на чертеже */
+.toc {
+  border-right: 1px solid var(--ink);
+  padding: 20px 0;
+}
+.toc nav { position: sticky; top: 16px; }
+.toc-title { font-size: 0.95rem; font-style: italic; margin: 0 20px 10px; font-weight: 600; }
+.toc ol { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--hair); }
+.toc li { border-bottom: 1px solid var(--hair); }
+.toc a {
+  display: grid; grid-template-columns: 2.2em 1fr;
+  padding: 6px 20px; color: var(--ink); text-decoration: none; font-size: 0.93rem; line-height: 1.35;
+}
+.toc a span { color: var(--ink-soft); font-variant-numeric: tabular-nums; font-style: italic; }
+.toc a:hover { background: var(--blue-wash); color: var(--blue); }
+
+main { padding: 8px clamp(20px, 4vw, 56px) 48px; min-width: 0; }
+
+.lesson { padding-top: 40px; }
+.lesson + .lesson { border-top: 1px solid var(--hair); margin-top: 40px; }
+.lesson h2 {
+  font-size: clamp(1.5rem, 2.6vw, 2rem);
+  line-height: 1.15;
+  font-style: italic;
+  margin: 0 0 16px;
+  text-wrap: balance;
+}
+.lesson h2 .n { color: var(--blue); font-variant-numeric: tabular-nums; }
+.lesson h3 { font-size: 1.3rem; line-height: 1.25; margin: 32px 0 8px; }
+.lesson p, .lesson ul, .lesson ol, .note { max-width: 68ch; }
+.lesson li { margin: 4px 0; }
+
+.note {
+  background: var(--blue-wash);
+  border: 1px solid color-mix(in oklch, var(--blue) 35%, transparent);
+  padding: 12px 16px; border-radius: 4px; margin: 16px 0;
+}
+.note strong { color: var(--blue); }
+
+/* Выносные линии: части тега подписаны, как размеры на чертеже */
+.anatomy {
+  display: flex; flex-wrap: wrap; align-items: flex-start;
+  row-gap: 18px; column-gap: 0.45em; margin: 20px 0 24px;
+  font-family: var(--mono); font-size: clamp(0.8rem, 3.5vw, 1.35rem);
+}
+.anatomy .part { display: flex; flex-direction: column; align-items: stretch; }
+.anatomy .part > code {
+  all: unset; white-space: pre; padding: 0 2px 6px;
+}
+.anatomy .part > span {
+  position: relative;
+  border-top: 1px solid var(--blue);
+  margin: 0 3px;
+  padding-top: 6px;
+  font-family: var(--sans); font-size: 0.8rem; font-style: italic; color: var(--blue);
+  line-height: 1.25; white-space: nowrap;
+  /* подпись не раздвигает код: ширина = ширине куска кода, текст свисает поровну в обе стороны */
+  width: 0; min-width: calc(100% - 6px);
+  display: flex; justify-content: center;
+}
+.anatomy .low > span {
+  padding-top: 24px;
+  /* выноска от размерной линии вниз к опущенной подписи */
+  background: linear-gradient(var(--blue), var(--blue)) center top / 1px 22px no-repeat;
+}
+.anatomy .part > span::before, .anatomy .part > span::after {
+  content: ""; position: absolute; top: -6px; width: 1px; height: 11px; background: var(--blue);
+}
+.anatomy .part > span::before { left: 0; }
+.anatomy .part > span::after { right: 0; }
+.anatomy .plain > code { color: var(--ink-soft); }
+.anatomy .plain > span { visibility: hidden; }
+
+/* Песочница */
+.sandbox {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  border: 1px solid var(--ink);
+  margin: 20px 0;
+  background: #fff;
+}
+.pane { display: flex; flex-direction: column; min-width: 0; }
+.pane + .pane { border-left: 1px solid var(--ink); }
+.bar {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  min-height: 36px; padding: 4px 12px;
+  border-bottom: 1px solid var(--ink);
+  font-size: 0.82rem; font-style: italic; color: var(--ink-soft);
+}
+/* До запуска скрипта (и без JS) пример — просто поле с кодом */
+textarea.sandbox, .sandbox textarea {
+  display: block; width: 100%; height: var(--h, 240px); min-height: 120px;
+  resize: vertical;
+  margin: 0; padding: 12px;
+  background: var(--plate); color: var(--ink);
+  line-height: 1.55; tab-size: 2; white-space: pre-wrap; overflow-wrap: anywhere;
+}
+.sandbox textarea { border: 0; flex: 1; }
+.sandbox textarea:focus-visible { outline: 2px solid var(--blue); outline-offset: -2px; }
+.sandbox iframe { flex: 1; width: 100%; min-height: var(--h, 240px); border: 0; display: block; background: #fff; }
+.sandbox-reset {
+  font: inherit; font-style: normal; font-size: 0.8rem;
+  color: var(--blue); background: none; border: 1px solid currentColor; border-radius: 3px;
+  padding: 2px 8px; cursor: pointer;
+}
+.sandbox-reset:hover { background: var(--blue-wash); }
+
+/* Ошибка и исправление */
+.fix { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 12px 0 28px; }
+.fix > div { border: 1px solid; border-radius: 4px; padding: 10px 14px; min-width: 0; }
+.fix .bad { border-color: var(--red); background: var(--red-wash); }
+.fix .good { border-color: var(--blue); background: var(--blue-wash); }
+.fix b { display: block; font-size: 0.8rem; font-style: italic; font-weight: 600; }
+.fix .bad b { color: var(--red); }
+.fix .good b { color: var(--blue); }
+.fix pre { margin: 4px 0 0; font-family: var(--mono); font-size: 0.88rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+
+/* Шпаргалка */
+.cheat { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 0.95rem; }
+.cheat caption { text-align: left; font-style: italic; color: var(--ink-soft); padding-bottom: 6px; }
+.cheat th, .cheat td { border: 1px solid var(--ink); padding: 6px 10px; text-align: left; vertical-align: top; }
+.cheat thead th { font-style: italic; font-weight: 600; background: var(--plate); }
+.cheat td:first-child { white-space: nowrap; }
+.cheat td:last-child code { white-space: normal; }
+
+footer { border-top: 2px solid var(--ink); padding: 16px 20px; color: var(--ink-soft); font-size: 0.9rem; }
+
+@media (max-width: 900px) {
+  .sheet { margin: 12px; outline: 0; }
+  .stamp { grid-template-columns: 1fr 1fr; }
+  .stamp > :first-child { grid-column: 1 / -1; }
+  .stamp > :nth-child(2) { border-left: 0; }
+  .stamp > * + * { border-top: 1px solid var(--ink); }
+  .layout { grid-template-columns: 1fr; }
+  .toc { border-right: 0; border-bottom: 1px solid var(--ink); }
+  .toc nav { position: static; }
+  .toc ol { columns: 2; column-gap: 0; }
+  .toc li { break-inside: avoid; }
+}
+
+@media (max-width: 640px) {
+  body { font-size: 16px; }
+  .toc ol { columns: 1; }
+  .sandbox { grid-template-columns: 1fr; }
+  .pane + .pane { border-left: 0; border-top: 1px solid var(--ink); }
+  .sandbox iframe { min-height: 180px; }
+  .fix { grid-template-columns: 1fr; }
+  .cheat { font-size: 0.85rem; }
+  .cheat th, .cheat td { padding: 5px 6px; }
+  .cheat td:first-child { white-space: normal; }
+  .cheat code { white-space: normal; overflow-wrap: anywhere; }
+}
