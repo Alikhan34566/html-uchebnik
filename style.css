@@ -1,107 +1,173 @@
-/* Мир «чертёжный лист»: белая бумага, графитовая тушь, синий карандаш для пояснений, красный для ошибок. */
+/* =====================================================================
+   style.css — внешний вид сайта.
+   HTML говорит, ЧТО лежит на странице, а CSS — КАК это выглядит.
+
+   Как читать правило CSS:
+     селектор { свойство: значение; }
+     .note    { background: голубой; }   ← «у всех элементов с class="note" голубой фон»
+
+   Селекторы, которые тут встречаются:
+     body        — по имени тега
+     .note       — по классу (точка = class="note" в HTML)
+     .toc a      — «ссылки a, которые лежат ВНУТРИ .toc» (пробел = внутри)
+     .stamp > *  — «прямые дети .stamp» (> = только первый уровень, * = любой тег)
+     a:hover     — «ссылка, когда на неё наведена мышь» (двоеточие = состояние)
+
+   Стиль сайта — «чертёжный лист»: белая бумага, тёмные линии,
+   синий карандаш для пояснений, красный для ошибок.
+   ===================================================================== */
+
+
+/* ---------- 1. ПЕРЕМЕННЫЕ: все цвета и шрифты в одном месте ----------
+   :root — это вся страница. Здесь мы заводим «переменные» (их имена начинаются с --).
+   Дальше в файле пишем var(--blue) вместо самого цвета.
+   Захочешь поменять синий на всём сайте — меняешь одну строку здесь.
+   oklch(яркость насыщенность оттенок) — способ записать цвет, как #ff0000, только удобнее. */
 :root {
-  --paper: oklch(98.6% 0.003 240);
-  --plate: oklch(95.6% 0.006 240);
-  --ink: oklch(23% 0.015 255);
-  --ink-soft: oklch(42% 0.015 255);
-  --hair: oklch(82% 0.01 255);
-  --blue: oklch(47% 0.15 258);
-  --blue-wash: oklch(94% 0.03 258);
-  --red: oklch(50% 0.17 28);
-  --red-wash: oklch(95% 0.03 28);
-  --sans: system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  --mono: ui-monospace, "Cascadia Mono", Consolas, "Courier New", monospace;
-  color-scheme: light;
+  --paper: oklch(98.6% 0.003 240);   /* фон страницы — почти белая бумага */
+  --plate: oklch(95.6% 0.006 240);   /* чуть темнее: фон окошек с кодом */
+  --ink: oklch(23% 0.015 255);       /* основной цвет текста и рамок — «тушь» */
+  --ink-soft: oklch(42% 0.015 255);  /* серый текст: подписи, второстепенное */
+  --hair: oklch(82% 0.01 255);       /* светлые тонкие линии-разделители */
+  --blue: oklch(47% 0.15 258);       /* синий карандаш: ссылки, номера уроков, пояснения */
+  --blue-wash: oklch(94% 0.03 258);  /* бледно-голубой фон заметок */
+  --red: oklch(50% 0.17 28);         /* красный: «Ошибка» в уроке 14 */
+  --red-wash: oklch(95% 0.03 28);    /* бледно-красный фон под ошибкой */
+  /* Шрифты: браузер берёт первый, который есть на компьютере. Ничего не скачивается. */
+  --sans: system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; /* обычный текст */
+  --mono: ui-monospace, "Cascadia Mono", Consolas, "Courier New", monospace;  /* код: все буквы одной ширины */
+  color-scheme: light;               /* полосы прокрутки и поля ввода — в светлой теме */
 }
 
+
+/* ---------- 2. ОБЩИЕ НАСТРОЙКИ ---------- */
+
+/* * — вообще все элементы. border-box: ширина блока включает рамку и внутренний отступ.
+   Без этого блок width: 100% с рамкой вылезает за край. Почти все сайты так делают. */
 * { box-sizing: border-box; }
 
+/* Плавная прокрутка при клике по ссылке из перечня уроков.
+   scroll-padding-top — оставляет 1rem сверху, чтобы заголовок не прилипал к краю. */
 html { scroll-behavior: smooth; scroll-padding-top: 1rem; }
 
 body {
-  margin: 0;
+  margin: 0;                         /* убираем стандартный отступ браузера вокруг страницы */
   background: var(--paper);
   color: var(--ink);
-  font: 17px/1.65 var(--sans);
-  -webkit-text-size-adjust: 100%;
+  font: 17px/1.65 var(--sans);       /* сокращение: размер 17px / высота строки 1.65 / шрифт */
+  -webkit-text-size-adjust: 100%;    /* iPhone не будет сам увеличивать текст при повороте */
 }
 
+/* ::selection — как выглядит текст, когда его выделяешь мышкой */
 ::selection { background: var(--blue); color: var(--paper); }
 
+/* :focus-visible — рамка вокруг элемента, когда ходишь по сайту клавишей Tab.
+   Нужна тем, кто пользуется клавиатурой без мыши. Не удаляй её. */
 :focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; border-radius: 2px; }
 
+/* Ссылки: синие, подчёркивание чуть ниже текста, при наведении линия толще */
 a { color: var(--blue); text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
 a:hover { text-decoration-thickness: 2px; }
 
+/* Код и клавиши — моноширинным шрифтом, чуть мельче обычного текста (0.9em = 90%) */
 code, kbd, textarea { font-family: var(--mono); font-size: 0.9em; }
+
+/* Маленькие «плашки» с кодом внутри текста, например <code>&lt;p&gt;</code>.
+   :not(pre) > code — «code, который НЕ внутри pre» (в pre код идёт целым блоком, ему плашка не нужна). */
 :not(pre) > code {
   background: var(--plate);
   border: 1px solid var(--hair);
   padding: 0.05em 0.35em;
-  border-radius: 3px;
-  white-space: nowrap;
+  border-radius: 3px;                /* скруглённые уголки */
+  white-space: nowrap;               /* плашку нельзя разорвать на две строки */
 }
 
+/* Ссылка «Перейти к урокам» для тех, кто ходит Tab-ом.
+   Обычно спрятана выше экрана (top: -4rem), а при фокусе выезжает вниз. */
 .skip {
   position: absolute; left: 1rem; top: -4rem;
   background: var(--ink); color: var(--paper); padding: 0.5rem 1rem;
 }
 .skip:focus { top: 1rem; }
 
-/* Лист: рамка как на чертеже, слева поле шире — «для подшивки» */
+
+/* ---------- 3. ЛИСТ: рамка вокруг всего сайта ---------- */
 .sheet {
-  max-width: 1240px;
-  margin: 24px auto;
-  border: 2px solid var(--ink);
-  outline: 1px solid var(--ink);
-  outline-offset: 6px;
+  max-width: 1240px;                 /* на огромном мониторе лист не растягивается шире */
+  margin: 24px auto;                 /* auto слева и справа = по центру */
+  border: 2px solid var(--ink);      /* толстая внутренняя рамка */
+  outline: 1px solid var(--ink);     /* тонкая внешняя рамка... */
+  outline-offset: 6px;               /* ...на 6px снаружи — получается двойная линия, как на чертеже */
+  /* max(a, b) берёт большее. Слева поле минимум 56px — как поле для подшивки на чертеже.
+     calc((100% - 1240px) / 2) — это «половина свободного места», чтобы лист стоял по центру. */
   margin-left: max(56px, calc((100% - 1240px) / 2));
   margin-right: max(24px, calc((100% - 1240px) / 2));
   background: var(--paper);
 }
 
-/* Основная надпись (штамп) — шапка сайта */
+
+/* ---------- 4. ШАПКА (как штамп в углу чертежа) ---------- */
+
+/* display: grid — раскладываем детей по колонкам, как по таблице.
+   1fr auto auto = первая колонка занимает всё свободное место,
+   две другие — ровно по ширине своего текста. */
 .stamp {
   display: grid;
   grid-template-columns: 1fr auto auto;
   border-bottom: 2px solid var(--ink);
 }
-.stamp > * { padding: 14px 20px; border-left: 1px solid var(--ink); }
-.stamp > :first-child { border-left: 0; }
+.stamp > * { padding: 14px 20px; border-left: 1px solid var(--ink); } /* у каждой клетки линия слева */
+.stamp > :first-child { border-left: 0; }                            /* ...кроме самой первой */
 .stamp h1 {
   margin: 0;
+  /* clamp(мин, желаемое, макс): размер растёт с шириной экрана (4vw = 4% ширины окна),
+     но не меньше 1.9rem и не больше 3rem. rem = размер шрифта страницы (обычно 16px). */
   font-size: clamp(1.9rem, 4vw, 3rem);
   line-height: 1.05;
-  font-style: italic;
-  letter-spacing: -0.01em;
-  text-wrap: balance;
+  font-style: italic;                /* курсив — как чертёжный шрифт с наклоном */
+  letter-spacing: -0.01em;           /* буквы чуть плотнее друг к другу */
+  text-wrap: balance;                /* если заголовок в две строки — строки примерно равной длины */
 }
-.stamp p { margin: 6px 0 0; color: var(--ink-soft); max-width: 46ch; }
+.stamp p { margin: 6px 0 0; color: var(--ink-soft); max-width: 46ch; } /* 46ch ≈ 46 букв в строке */
+/* dl/dt/dd — список «название: значение» (Ученик: Алихан) */
 .stamp dl { margin: 0; display: grid; align-content: center; gap: 2px; font-size: 0.85rem; }
-.stamp dt { font-style: italic; color: var(--ink-soft); }
-.stamp dd { margin: 0 0 6px; font-weight: 600; }
+.stamp dt { font-style: italic; color: var(--ink-soft); }  /* название — серым курсивом */
+.stamp dd { margin: 0 0 6px; font-weight: 600; }           /* значение — полужирным */
 
+
+/* ---------- 5. ДВЕ КОЛОНКИ: перечень уроков слева, уроки справа ---------- */
+/* 260px — ширина левой колонки. minmax(0, 1fr) — правая занимает всё остальное
+   и может сжиматься (без этого длинный код распирал бы колонку). */
 .layout { display: grid; grid-template-columns: 260px minmax(0, 1fr); }
 
-/* Перечень уроков — как спецификация на чертеже */
+
+/* ---------- 6. ПЕРЕЧЕНЬ УРОКОВ (левая колонка) ---------- */
 .toc {
   border-right: 1px solid var(--ink);
   padding: 20px 0;
 }
+/* sticky — меню «прилипает» к верху экрана и едет вместе с тобой, пока листаешь уроки */
 .toc nav { position: sticky; top: 16px; }
 .toc-title { font-size: 0.95rem; font-style: italic; margin: 0 20px 10px; font-weight: 600; }
+/* list-style: none — убираем стандартные номера списка, номера рисуем сами в <span> */
 .toc ol { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--hair); }
-.toc li { border-bottom: 1px solid var(--hair); }
+.toc li { border-bottom: 1px solid var(--hair); } /* линия под каждым пунктом — как строки таблицы */
 .toc a {
-  display: grid; grid-template-columns: 2.2em 1fr;
+  display: grid; grid-template-columns: 2.2em 1fr; /* слева узкая колонка под номер, справа название */
   padding: 6px 20px; color: var(--ink); text-decoration: none; font-size: 0.93rem; line-height: 1.35;
 }
+/* tabular-nums — все цифры одной ширины, поэтому 1 и 11 стоят ровно друг под другом */
 .toc a span { color: var(--ink-soft); font-variant-numeric: tabular-nums; font-style: italic; }
-.toc a:hover { background: var(--blue-wash); color: var(--blue); }
+.toc a:hover { background: var(--blue-wash); color: var(--blue); } /* подсветка при наведении */
 
+
+/* ---------- 7. УРОКИ (правая колонка) ---------- */
+/* padding: верх  лево-право  низ. Отступ по бокам растёт с шириной экрана (clamp). */
 main { padding: 8px clamp(20px, 4vw, 56px) 48px; min-width: 0; }
 
 .lesson { padding-top: 40px; }
+/* .lesson + .lesson — «урок, который идёт сразу после другого урока».
+   Так линия-разделитель появляется МЕЖДУ уроками, а над первым её нет. */
 .lesson + .lesson { border-top: 1px solid var(--hair); margin-top: 40px; }
 .lesson h2 {
   font-size: clamp(1.5rem, 2.6vw, 2rem);
@@ -110,129 +176,165 @@ main { padding: 8px clamp(20px, 4vw, 56px) 48px; min-width: 0; }
   margin: 0 0 16px;
   text-wrap: balance;
 }
-.lesson h2 .n { color: var(--blue); font-variant-numeric: tabular-nums; }
-.lesson h3 { font-size: 1.3rem; line-height: 1.25; margin: 32px 0 8px; }
+.lesson h2 .n { color: var(--blue); font-variant-numeric: tabular-nums; } /* синий номер урока «7.» */
+.lesson h3 { font-size: 1.3rem; line-height: 1.25; margin: 32px 0 8px; }  /* сверху отступ больше, чем снизу: заголовок «держится» за свой текст */
+/* 68ch ≈ 68 букв в строке. Длиннее — глазу тяжело переходить на следующую строку. */
 .lesson p, .lesson ul, .lesson ol, .note { max-width: 68ch; }
 .lesson li { margin: 4px 0; }
 
+/* Голубые заметки «Попробуй:», «Важно:» */
 .note {
   background: var(--blue-wash);
+  /* color-mix смешивает цвета: 35% синего + 65% прозрачного = бледно-синяя рамка */
   border: 1px solid color-mix(in oklch, var(--blue) 35%, transparent);
   padding: 12px 16px; border-radius: 4px; margin: 16px 0;
 }
 .note strong { color: var(--blue); }
 
-/* Выносные линии: части тега подписаны, как размеры на чертеже */
+
+/* ---------- 8. СХЕМА ТЕГА (урок 2): подписи с линиями, как размеры на чертеже ----------
+   Каждый кусок кода (.part) — это столбик: сверху код, снизу подпись.
+   У подписи сверху линия (border-top), а по краям линии — две короткие засечки (::before и ::after). */
 .anatomy {
-  display: flex; flex-wrap: wrap; align-items: flex-start;
+  display: flex; flex-wrap: wrap;    /* flex — куски в ряд; wrap — переносятся, если не влезли */
+  align-items: flex-start;
   row-gap: 18px; column-gap: 0.45em; margin: 20px 0 24px;
   font-family: var(--mono); font-size: clamp(0.8rem, 3.5vw, 1.35rem);
 }
-.anatomy .part { display: flex; flex-direction: column; align-items: stretch; }
+.anatomy .part { display: flex; flex-direction: column; align-items: stretch; } /* column = сверху вниз */
 .anatomy .part > code {
-  all: unset; white-space: pre; padding: 0 2px 6px;
+  all: unset;                        /* сбрасываем стиль «плашки» из раздела 2 — здесь код без рамки */
+  white-space: pre; padding: 0 2px 6px;
 }
 .anatomy .part > span {
-  position: relative;
-  border-top: 1px solid var(--blue);
+  position: relative;                /* нужно, чтобы засечки ::before/::after встали относительно подписи */
+  border-top: 1px solid var(--blue); /* сама размерная линия */
   margin: 0 3px;
   padding-top: 6px;
   font-family: var(--sans); font-size: 0.8rem; font-style: italic; color: var(--blue);
   line-height: 1.25; white-space: nowrap;
-  /* подпись не раздвигает код: ширина = ширине куска кода, текст свисает поровну в обе стороны */
+  /* Хитрость: width: 0 + min-width почти 100% = подпись ровно по ширине куска кода.
+     Если текст подписи длиннее — он свисает поровну влево и вправо и не раздвигает код. */
   width: 0; min-width: calc(100% - 6px);
   display: flex; justify-content: center;
 }
+/* .low — подпись опущена ниже, чтобы не налезать на соседнюю.
+   linear-gradient тут рисует не градиент, а просто тонкую вертикальную черту (1px × 22px) —
+   выноску от линии вниз к тексту. */
 .anatomy .low > span {
   padding-top: 24px;
-  /* выноска от размерной линии вниз к опущенной подписи */
   background: linear-gradient(var(--blue), var(--blue)) center top / 1px 22px no-repeat;
 }
+/* ::before и ::after — «невидимые» элементы, которые CSS добавляет сам в начало и конец.
+   content: "" обязательно, иначе они не появятся. Здесь это засечки по краям линии. */
 .anatomy .part > span::before, .anatomy .part > span::after {
   content: ""; position: absolute; top: -6px; width: 1px; height: 11px; background: var(--blue);
 }
-.anatomy .part > span::before { left: 0; }
-.anatomy .part > span::after { right: 0; }
-.anatomy .plain > code { color: var(--ink-soft); }
-.anatomy .plain > span { visibility: hidden; }
+.anatomy .part > span::before { left: 0; }   /* левая засечка */
+.anatomy .part > span::after { right: 0; }   /* правая засечка */
+.anatomy .plain > code { color: var(--ink-soft); }  /* скобки < > и знак = — серым, им подпись не нужна */
+.anatomy .plain > span { visibility: hidden; }      /* у них линия спрятана, но место держит */
 
-/* Песочница */
+
+/* ---------- 9. ПЕСОЧНИЦА: слева код, справа результат ----------
+   В HTML лежит только <textarea class="sandbox">.
+   script.js превращает его в .sandbox с двумя половинками (.pane). */
 .sandbox {
-  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); /* две равные колонки */
   border: 1px solid var(--ink);
   margin: 20px 0;
   background: #fff;
 }
+/* flex-direction: column — в каждой половинке сверху полоска-подпись, ниже окошко */
 .pane { display: flex; flex-direction: column; min-width: 0; }
-.pane + .pane { border-left: 1px solid var(--ink); }
+.pane + .pane { border-left: 1px solid var(--ink); } /* линия между кодом и результатом */
+/* .bar — полоска «Код: можно менять» / «Что покажет браузер».
+   space-between — текст прижат влево, кнопка «Вернуть как было» вправо. */
 .bar {
   display: flex; align-items: center; justify-content: space-between; gap: 8px;
   min-height: 36px; padding: 4px 12px;
   border-bottom: 1px solid var(--ink);
   font-size: 0.82rem; font-style: italic; color: var(--ink-soft);
 }
-/* До запуска скрипта (и без JS) пример — просто поле с кодом */
+/* Поле с кодом. Два селектора через запятую = одинаковый стиль для обоих:
+   textarea.sandbox — пока скрипт ещё не сработал (или JavaScript выключен);
+   .sandbox textarea — когда поле уже внутри готовой песочницы. */
 textarea.sandbox, .sandbox textarea {
+  /* var(--h, 240px) — высота берётся из style="--h: 300px" в HTML; если её нет — 240px */
   display: block; width: 100%; height: var(--h, 240px); min-height: 120px;
-  resize: vertical;
+  resize: vertical;                  /* поле можно растянуть мышкой за уголок, но только вниз */
   margin: 0; padding: 12px;
   background: var(--plate); color: var(--ink);
-  line-height: 1.55; tab-size: 2; white-space: pre-wrap; overflow-wrap: anywhere;
+  line-height: 1.55; tab-size: 2;
+  white-space: pre-wrap; overflow-wrap: anywhere; /* длинные строки переносятся, а не уезжают вбок */
 }
-.sandbox textarea { border: 0; flex: 1; }
-.sandbox textarea:focus-visible { outline: 2px solid var(--blue); outline-offset: -2px; }
+.sandbox textarea { border: 0; flex: 1; } /* flex: 1 — поле занимает всю высоту своей половинки */
+.sandbox textarea:focus-visible { outline: 2px solid var(--blue); outline-offset: -2px; } /* рамка внутрь, чтобы не обрезалась */
+/* iframe — «окно в окне»: маленькая отдельная страница, куда скрипт кладёт твой код */
 .sandbox iframe { flex: 1; width: 100%; min-height: var(--h, 240px); border: 0; display: block; background: #fff; }
+/* Кнопка «Вернуть как было». font: inherit — кнопки по умолчанию берут свой шрифт, а мы хотим как у сайта.
+   currentColor — «тот же цвет, что у текста», поэтому рамка синяя, как надпись. */
 .sandbox-reset {
   font: inherit; font-style: normal; font-size: 0.8rem;
   color: var(--blue); background: none; border: 1px solid currentColor; border-radius: 3px;
-  padding: 2px 8px; cursor: pointer;
+  padding: 2px 8px; cursor: pointer;  /* cursor: pointer — курсор «рука», как над ссылкой */
 }
 .sandbox-reset:hover { background: var(--blue-wash); }
 
-/* Ошибка и исправление */
-.fix { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 12px 0 28px; }
+
+/* ---------- 10. «ОШИБКА / ПРАВИЛЬНО» (урок 14): две карточки рядом ---------- */
+.fix { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 12px 0 28px; } /* gap — промежуток между карточками */
 .fix > div { border: 1px solid; border-radius: 4px; padding: 10px 14px; min-width: 0; }
-.fix .bad { border-color: var(--red); background: var(--red-wash); }
-.fix .good { border-color: var(--blue); background: var(--blue-wash); }
-.fix b { display: block; font-size: 0.8rem; font-style: italic; font-weight: 600; }
+.fix .bad { border-color: var(--red); background: var(--red-wash); }    /* красная — ошибка */
+.fix .good { border-color: var(--blue); background: var(--blue-wash); } /* синяя — правильно */
+.fix b { display: block; font-size: 0.8rem; font-style: italic; font-weight: 600; } /* подпись «Ошибка» на своей строке */
 .fix .bad b { color: var(--red); }
 .fix .good b { color: var(--blue); }
 .fix pre { margin: 4px 0 0; font-family: var(--mono); font-size: 0.88rem; white-space: pre-wrap; overflow-wrap: anywhere; }
 
-/* Шпаргалка */
-.cheat { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 0.95rem; }
-.cheat caption { text-align: left; font-style: italic; color: var(--ink-soft); padding-bottom: 6px; }
-.cheat th, .cheat td { border: 1px solid var(--ink); padding: 6px 10px; text-align: left; vertical-align: top; }
-.cheat thead th { font-style: italic; font-weight: 600; background: var(--plate); }
-.cheat td:first-child { white-space: nowrap; }
-.cheat td:last-child code { white-space: normal; }
 
+/* ---------- 11. ШПАРГАЛКА (урок 15): таблица ---------- */
+/* border-collapse: collapse — соседние рамки ячеек сливаются в одну линию, а не идут двойными */
+.cheat { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 0.95rem; }
+.cheat caption { text-align: left; font-style: italic; color: var(--ink-soft); padding-bottom: 6px; } /* подпись над таблицей */
+.cheat th, .cheat td { border: 1px solid var(--ink); padding: 6px 10px; text-align: left; vertical-align: top; }
+.cheat thead th { font-style: italic; font-weight: 600; background: var(--plate); } /* строка заголовков — с серым фоном */
+.cheat td:first-child { white-space: nowrap; }       /* :first-child — первая колонка (сам тег) не переносится */
+.cheat td:last-child code { white-space: normal; }   /* :last-child — в последней колонке длинный пример можно переносить */
+
+/* Подвал сайта */
 footer { border-top: 2px solid var(--ink); padding: 16px 20px; color: var(--ink-soft); font-size: 0.9rem; }
 
+
+/* ---------- 12. ПЛАНШЕТ И ТЕЛЕФОН ----------
+   @media (max-width: 900px) { ... } — правила внутри работают, только когда окно уже 900px.
+   Они ПЕРЕБИВАЮТ правила выше, потому что стоят ниже в файле. */
 @media (max-width: 900px) {
-  .sheet { margin: 12px; outline: 0; }
-  .stamp { grid-template-columns: 1fr 1fr; }
-  .stamp > :first-child { grid-column: 1 / -1; }
+  .sheet { margin: 12px; outline: 0; }                  /* меньше полей, без внешней рамки */
+  .stamp { grid-template-columns: 1fr 1fr; }            /* шапка: две колонки вместо трёх */
+  .stamp > :first-child { grid-column: 1 / -1; }        /* заголовок на всю ширину (от первой до последней линии сетки) */
   .stamp > :nth-child(2) { border-left: 0; }
   .stamp > * + * { border-top: 1px solid var(--ink); }
-  .layout { grid-template-columns: 1fr; }
+  .layout { grid-template-columns: 1fr; }               /* перечень уроков встаёт НАД уроками, а не слева */
   .toc { border-right: 0; border-bottom: 1px solid var(--ink); }
-  .toc nav { position: static; }
-  .toc ol { columns: 2; column-gap: 0; }
-  .toc li { break-inside: avoid; }
+  .toc nav { position: static; }                        /* больше не прилипает к экрану */
+  .toc ol { columns: 2; column-gap: 0; }                /* перечень в две колонки, как в газете */
+  .toc li { break-inside: avoid; }                      /* пункт не разрывается между колонками */
 }
 
+/* Телефон: окно уже 640px */
 @media (max-width: 640px) {
   body { font-size: 16px; }
   .toc ol { columns: 1; }
-  .sandbox { grid-template-columns: 1fr; }
+  .sandbox { grid-template-columns: 1fr; }              /* песочница: код СВЕРХУ, результат СНИЗУ */
   .pane + .pane { border-left: 0; border-top: 1px solid var(--ink); }
-  /* друг под другом: код и превью держат свою высоту, а не сжимаются до минимума */
+  /* flex: none — половинки не сжимаются. min(a, b) берёт меньшее:
+     нужная высота, но не больше 70% высоты экрана (70vh). */
   .sandbox textarea { flex: none; height: min(var(--h, 240px), 70vh); }
   .sandbox iframe { flex: none; min-height: min(var(--h, 240px), 70vh); }
-  .fix { grid-template-columns: 1fr; }
+  .fix { grid-template-columns: 1fr; }                  /* «Ошибка» и «Правильно» друг под другом */
   .cheat { font-size: 0.85rem; }
   .cheat th, .cheat td { padding: 5px 6px; }
   .cheat td:first-child { white-space: normal; }
-  .cheat code { white-space: normal; overflow-wrap: anywhere; }
+  .cheat code { white-space: normal; overflow-wrap: anywhere; } /* код в таблице переносится, чтобы влезть в экран */
 }
